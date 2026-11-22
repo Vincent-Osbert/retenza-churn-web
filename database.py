@@ -8,7 +8,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from config import ADMIN_FROM_SECRETS, DB_PATH, DEFAULT_ADMIN_PASSWORD, DEFAULT_ADMIN_USERNAME, FIELDS
+from config import DB_PATH, FIELDS, admin_credentials
 
 # Skema tabel predictions mengikuti kontrak data di etl/load.py (README backend).
 # Input form disimpan utuh di input_json, lalu dipecah lagi jadi kolom saat dibaca.
@@ -62,26 +62,27 @@ def init_db():
     with get_connection() as conn:
         conn.execute(CREATE_TABLE_SQL)
         conn.execute(CREATE_USERS_SQL)
+        admin_user, admin_pass, from_secrets = admin_credentials()
         existing = conn.execute(
-            "SELECT password_hash FROM users WHERE username = ?", (DEFAULT_ADMIN_USERNAME,)
+            "SELECT password_hash FROM users WHERE username = ?", (admin_user,)
         ).fetchone()
         has_admin = conn.execute("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1").fetchone()
         if not has_admin and not existing:
             conn.execute(
                 "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'admin')",
-                (DEFAULT_ADMIN_USERNAME, hash_password(DEFAULT_ADMIN_PASSWORD)),
+                (admin_user, hash_password(admin_pass)),
             )
-        elif ADMIN_FROM_SECRETS:
+        elif from_secrets:
             # Secrets menang atas akun bawaan di database (database ikut ter-upload ke GitHub).
             if existing is None:
                 conn.execute(
                     "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'admin')",
-                    (DEFAULT_ADMIN_USERNAME, hash_password(DEFAULT_ADMIN_PASSWORD)),
+                    (admin_user, hash_password(admin_pass)),
                 )
-            elif not _check_password(DEFAULT_ADMIN_PASSWORD, existing[0]):
+            elif not _check_password(admin_pass, existing[0]):
                 conn.execute(
                     "UPDATE users SET password_hash = ?, role = 'admin' WHERE username = ?",
-                    (hash_password(DEFAULT_ADMIN_PASSWORD), DEFAULT_ADMIN_USERNAME),
+                    (hash_password(admin_pass), admin_user),
                 )
         conn.commit()
 

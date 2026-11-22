@@ -73,15 +73,27 @@ FIELD_LABELS = {
 #   username = "admin"
 #   password = "kata-sandi-anda"
 # Di komputer lokal tanpa secrets, nilai cadangan di bawah yang dipakai.
-def _admin_secret(key: str, fallback: str) -> str:
+def _read_secret(key: str) -> str:
+    """Baca dari [admin] key, atau key datar (admin_key / key). Kosong bila tidak ada."""
     try:
         import streamlit as st
 
-        return str(st.secrets["admin"][key])
+        secrets = st.secrets
+        if "admin" in secrets and key in secrets["admin"]:
+            return str(secrets["admin"][key]).strip()
+        for flat in (f"admin_{key}", key):
+            if flat in secrets:
+                return str(secrets[flat]).strip()
     except Exception:
-        return fallback
+        pass
+    return ""
 
 
-DEFAULT_ADMIN_USERNAME = _admin_secret("username", "admin")
-DEFAULT_ADMIN_PASSWORD = _admin_secret("password", "retenza2026")
-ADMIN_FROM_SECRETS = _admin_secret("password", "") != ""
+def admin_credentials() -> tuple[str, str, bool]:
+    """(username, password, dari_secrets). Dibaca setiap dipanggil, jadi perubahan Secrets
+    di Streamlit Cloud langsung berlaku tanpa restart."""
+    password = _read_secret("password")
+    username = _read_secret("username") or "admin"
+    if password:
+        return username, password, True
+    return "admin", "retenza2026", False
