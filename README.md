@@ -19,6 +19,30 @@ streamlit run app.py
 
 Untuk mematikan web, tekan `Ctrl+C` di terminal.
 
+## Versi online (Streamlit Community Cloud)
+
+Kode ini ada di repo GitHub private `Vincent-Osbert/retenza-churn-web`. Cara memasangnya sekali:
+
+1. Buka https://share.streamlit.io, pilih **Continue with GitHub**, lalu izinkan akses ke repo.
+2. Klik **Create app** → **Deploy a public app from GitHub**.
+3. Isi: Repository `Vincent-Osbert/retenza-churn-web`, Branch `main`, Main file path `app.py`.
+4. Isi **App URL** dengan nama yang mudah, misalnya `retenza`.
+5. Buka **Advanced settings**: pilih Python **3.12**, lalu isi **Secrets**:
+   ```
+   [admin]
+   username = "admin"
+   password = "ganti-dengan-kata-sandi-anda"
+   ```
+6. Klik **Deploy** dan tunggu beberapa menit sampai halaman masuk RETENZA muncul.
+7. Agar siapa saja bisa membuka link tanpa akun Streamlit: buka app, klik **Share** di kanan atas, lalu pilih **This app is public and searchable** (atau public).
+
+Setiap `git push` ke branch `main` otomatis memperbarui web online.
+
+Batasan versi online:
+
+- Riwayat prediksi dan akun baru tersimpan di SQLite dan hilang setiap kali app restart (app tidak dibuka beberapa hari, atau kode diperbarui). Data pelanggan dan model tetap aman karena ada di repo.
+- App yang lama tidak dibuka akan tidur. Buka link sekitar 10 menit sebelum presentasi dan klik tombol untuk membangunkannya.
+
 ## Login
 
 Akun admin awal dibuat otomatis saat web pertama kali jalan:
