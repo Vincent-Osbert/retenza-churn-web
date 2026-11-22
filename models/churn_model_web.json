@@ -1,0 +1,77 @@
+{
+  "model_version": "20261118-111825",
+  "model_name": "logistic_regression_top8",
+  "form_fields": [
+    "monthly_charge",
+    "tenure_in_months",
+    "contract",
+    "number_of_referrals",
+    "phone_service",
+    "internet_type",
+    "premium_tech_support",
+    "online_security"
+  ],
+  "features": [
+    "monthly_charge",
+    "tenure_in_months",
+    "contract",
+    "number_of_referrals",
+    "referred_a_friend",
+    "phone_service",
+    "internet_type",
+    "internet_service",
+    "premium_tech_support",
+    "online_security"
+  ],
+  "risk_threshold": 0.16,
+  "high_risk_probability": 0.6,
+  "reference_values": {
+    "monthly_charge": 70.525,
+    "tenure_in_months": 29.0,
+    "contract": "Month-to-Month",
+    "number_of_referrals": 0.0,
+    "referred_a_friend": "No",
+    "phone_service": "Yes",
+    "internet_type": "Fiber Optic",
+    "internet_service": "Yes",
+    "premium_tech_support": "No",
+    "online_security": "No"
+  },
+  "selection": "permutation importance per grup, CV 5-fold di data latih",
+  "test": {
+    "test_rows": 1409,
+    "churn_rate": 0.2654364797728886,
+    "pr_auc": 0.7078740229100476,
+    "roc_auc": 0.8817200134335684,
+    "brier": 0.12048483892650136,
+    "threshold": 0.16,
+    "at_threshold": {
+      "flagged": 714,
+      "precision": 0.48739495798319327,
+      "recall": 0.93048128342246,
+      "f2": 0.7873303167420814,
+      "accuracy": 0.7217885024840313,
+      "lift": 1.8362018604233135,
+      "confusion": {
+        "tn": 669,
+        "fp": 366,
+        "fn": 26,
+        "tp": 348
+      }
+    },
+    "top_20_percent": {
+      "flagged": 282,
+      "precision": 0.7340425531914894,
+      "recall": 0.553475935828877,
+      "f2": 0.5821147356580427,
+      "accuracy": 0.8282469836763662,
+      "lift": 2.765416998520878,
+      "confusion": {
+        "tn": 960,
+        "fp": 75,
+        "fn": 167,
+        "tp": 207
+      }
+    }
+  }
+}

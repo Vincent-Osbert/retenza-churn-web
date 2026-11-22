@@ -1,0 +1,23 @@
+# Sembunyikan menu developer Streamlit (Deploy, Rerun, Clear cache) dari admin pengguna web.
+[client]
+toolbarMode = "minimal"
+
+# Palet RETENZA: Charcoal (latar), Sand (teks dan aksen halus), Electric Blue (aksi).
+# Nilai yang sama ada sebagai token di style.css; ubah keduanya bersamaan.
+[theme]
+base = "dark"
+primaryColor = "#2F6BFF"
+backgroundColor = "#1E1E1C"
+secondaryBackgroundColor = "#34322E"
+textColor = "#F4EFE6"
+linkColor = "#D8CBB3"
+borderColor = "#5A564D"
+showWidgetBorder = true
+baseRadius = "small"
+baseFontSize = 18
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap"
+headingFont = "Instrument Serif:https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&display=swap"
+headingFontWeights = [400, 400, 400, 400, 400, 400]
+dataframeHeaderBackgroundColor = "#3B3830"
+dataframeBorderColor = "#4A4740"

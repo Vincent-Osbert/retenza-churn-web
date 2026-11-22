@@ -1,0 +1,349 @@
+/* RETENZA · sistem desain
+ * Palet: Charcoal (paper) · Sand (ink-2, garis, aksen halus) · Electric Blue (aksi).
+ * Semua warna lewat token di bawah. Nilai dasar sama dengan .streamlit/config.toml.
+ */
+:root {
+    --color-paper: #1E1E1C;
+    --color-paper-2: #282725;
+    --color-paper-3: #34322E;
+    --color-ink: #F4EFE6;
+    --color-ink-2: #CFC6B5;
+    --color-sand: #D8CBB3;
+    --color-rule: #4A4740;
+    --color-rule-soft: #3A3833;
+    --color-accent: #2F6BFF;
+    --color-risk-high: #E8684A;
+    --color-risk-medium: #D9A441;
+    --color-risk-low: #8DB38B;
+
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Geist", system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+
+    --radius: 6px;
+}
+
+html, body { overflow-x: clip; }
+
+.block-container {
+    padding-top: 2.6rem;
+    padding-bottom: 4rem;
+    max-width: min(1440px, 92vw);
+}
+
+/* ---------- Tipografi ---------- */
+h1, h2, h3, h4 {
+    font-family: var(--font-display) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.ret-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    margin-bottom: 0.9rem;
+}
+.ret-kicker::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--color-ink-2);
+}
+
+h1.ret-title {
+    font-family: var(--font-display) !important;
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem) !important;
+    line-height: 1.04 !important;
+    color: var(--color-ink);
+    margin: 0 0 0.9rem !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+}
+.ret-title span { color: var(--color-ink-2); }
+
+.ret-lede {
+    max-width: 62ch;
+    color: var(--color-ink-2);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin: 0 0 1.6rem;
+}
+
+.ret-section {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.9rem;
+    margin: 2.2rem 0 1rem;
+}
+
+.ret-note,
+div[data-testid="stMarkdownContainer"] p.ret-note {
+    color: var(--color-ink-2);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+/* ---------- Angka statistik (st.metric) ---------- */
+div[data-testid="stMetric"] {
+    border-top: 1px solid var(--color-rule);
+    padding: 0.9rem 0 0.2rem;
+    background: transparent;
+}
+[data-testid="stMetricLabel"] p {
+    font-family: var(--font-mono) !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-2) !important;
+}
+[data-testid="stMetricValue"] {
+    font-family: var(--font-display);
+    font-size: 2.6rem !important;
+    line-height: 1.1;
+    color: var(--color-ink);
+}
+
+/* ---------- Login / halaman depan ---------- */
+.ret-brand {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    margin-bottom: 3.2rem;
+}
+.ret-brand b { color: var(--color-accent); font-weight: 600; }
+
+.ret-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.98;
+    color: var(--color-ink);
+    margin: 0 0 1.2rem;
+    overflow-wrap: anywhere;
+}
+.ret-hero-title span { color: var(--color-ink-2); }
+
+.ret-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+.ret-proof div {
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.8rem;
+}
+.ret-proof strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: var(--color-ink);
+}
+.ret-proof span {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--color-ink-2);
+}
+
+div[data-testid="stForm"] {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius);
+    background: var(--color-paper-2);
+    padding: 1.4rem 1.4rem 1.2rem;
+}
+
+/* ---------- Hasil prediksi ---------- */
+.ret-result {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius);
+    background: var(--color-paper-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.ret-result > div { padding: 1.4rem 1.6rem; min-width: 0; }
+.ret-result > div + div { border-left: 1px solid var(--color-rule); }
+.ret-result .label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+}
+.ret-result .big {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 4.4rem);
+    line-height: 1;
+    color: var(--color-ink);
+    margin: 0.4rem 0 0.9rem;
+}
+.ret-meter {
+    height: 3px;
+    background: var(--color-rule);
+    position: relative;
+}
+.ret-meter i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--color-sand);
+}
+.ret-risk-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    white-space: nowrap;
+    line-height: 1.1;
+    margin: 0.4rem 0 0.5rem;
+}
+.ret-risk-name::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    background: currentColor;
+}
+.ret-risk-action { color: var(--color-ink-2); font-size: 0.92rem; line-height: 1.5; }
+
+.risk-high { color: var(--color-risk-high); }
+.risk-medium { color: var(--color-risk-medium); }
+.risk-low { color: var(--color-risk-low); }
+
+/* ---------- Faktor risiko ---------- */
+.ret-factor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+.ret-factor:first-of-type { border-top: 1px solid var(--color-rule); }
+.ret-factor strong { color: var(--color-ink); font-weight: 500; }
+.ret-factor .delta {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-risk-high);
+    white-space: nowrap;
+}
+.ret-factor .detail { grid-column: 1 / -1; color: var(--color-ink-2); font-size: 0.85rem; }
+
+/* ---------- Kontrol ---------- */
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stFormSubmitButton"] > button {
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+div[data-testid="stTabs"] button p {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background: var(--color-paper);
+    border-right: 1px solid var(--color-rule);
+}
+.ret-side-brand {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+}
+.ret-side-brand b { color: var(--color-accent); font-weight: 600; }
+.ret-side-user {
+    font-size: 0.82rem;
+    color: var(--color-ink-2);
+}
+
+/* ---------- Kolom isian: latar dan garis yang jelas ---------- */
+div[data-baseweb="input"],
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] {
+    background: var(--color-paper-3) !important;
+    border-color: var(--color-rule) !important;
+}
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: var(--color-accent) !important;
+}
+div[data-baseweb="input"] input,
+div[data-baseweb="select"] div {
+    color: var(--color-ink) !important;
+}
+div[data-testid="stWidgetLabel"] p {
+    color: var(--color-ink) !important;
+    font-weight: 500;
+}
+
+/* ---------- Tabel ---------- */
+div[data-testid="stDataFrame"],
+div[data-testid="stTable"] {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius);
+}
+
+/* ---------- Login ---------- */
+h1.ret-login-title {
+    font-family: var(--font-display) !important;
+    font-size: clamp(3.6rem, 8vw, 6.4rem) !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--color-ink);
+    margin: 14vh 0 1.6rem !important;
+    padding: 0 !important;
+}
+
+/* Teks di dalam kolom isian dan label: sedikit lebih besar dari bawaan Streamlit (0,875rem). */
+div[data-baseweb="input"] input,
+div[data-baseweb="select"] div,
+div[data-testid="stNumberInput"] input {
+    font-size: 1rem !important;
+}
+div[data-testid="stWidgetLabel"] p {
+    font-size: 0.95rem !important;
+}
+.stButton > button p,
+div[data-testid="stFormSubmitButton"] > button p,
+.stDownloadButton > button p {
+    font-size: 1rem !important;
+}
+div[data-testid="stForm"] div[data-baseweb="input"] {
+    min-height: 3rem;
+}
+.ret-login-title b { color: var(--color-accent); font-weight: 400; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .block-container { padding-top: 1.6rem; }
+    .ret-proof { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .ret-result { grid-template-columns: minmax(0, 1fr); }
+    .ret-result > div + div { border-left: 0; border-top: 1px solid var(--color-rule); }
+    .ret-brand { margin-bottom: 1.8rem; }
+}

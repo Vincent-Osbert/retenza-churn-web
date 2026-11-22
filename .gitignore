@@ -1,0 +1,10 @@
+# Lingkungan Python lokal (dibuat jalankan.bat)
+.venv/
+__pycache__/
+*.pyc
+
+# Kata sandi admin lokal. Di Streamlit Cloud diisi lewat Settings > Secrets.
+.streamlit/secrets.toml
+
+# Laporan yang dibuat ulang saat ETL dijalankan
+reports/
