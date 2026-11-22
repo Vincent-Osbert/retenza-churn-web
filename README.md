@@ -1,5 +1,7 @@
 # RETENZA · Web Prediksi Churn
 
+**Versi online: https://retenza-churn.streamlit.app** (tanpa instalasi, langsung buka di browser).
+
 Web untuk admin tim retensi perusahaan telekomunikasi. Admin bisa mengecek risiko churn satu pelanggan, melihat riwayat pengecekan, dan melihat daftar pelanggan berisiko dari database.
 
 Folder ini sudah lengkap: kode web, model terlatih, dan database. Notebook, laporan, dan kode pelatihan lengkap ada di folder backend (`RETENZA - Kirim`).

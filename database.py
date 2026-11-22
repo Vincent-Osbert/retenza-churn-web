@@ -4,7 +4,10 @@ import json
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+# Server Streamlit Cloud memakai UTC. Waktu prediksi disimpan dalam WIB (UTC+7, tanpa musim panas).
+WIB = timezone(timedelta(hours=7))
 
 import pandas as pd
 
@@ -175,7 +178,7 @@ def insert_prediction(
         risk_label,
         json.dumps(top_factors, default=str),
         model_version,
-        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S"),
         created_by,
     )
     with get_connection() as conn:

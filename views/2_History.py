@@ -53,7 +53,7 @@ display["churn_probability"] = (display["churn_probability"] * 100).round(2)
 display = display.rename(
     columns={
         "id": "ID",
-        "prediction_time": "Waktu",
+        "prediction_time": "Waktu (WIB)",
         "created_by": "Oleh",
         "churn_probability": "Churn (%)",
         "risk_label": "Risiko",

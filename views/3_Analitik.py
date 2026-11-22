@@ -70,7 +70,7 @@ with tab_sum:
         .properties(height=280, background="transparent")
         .configure_view(strokeWidth=0)
         .configure_axis(labelColor="#CFC6B5", titleColor="#CFC6B5", gridColor="#3A3833", domainColor="#4A4740",
-                        labelFont="Geist Mono", titleFont="Geist Mono", labelFontSize=14, titleFontSize=13, labelAngle=0)
+                        labelFont="Geist Mono", titleFont="Geist Mono", labelFontSize=14, titleFontSize=13, labelAngle=0, labelLimit=0)
     )
     st.altair_chart(chart, width="stretch")
     st.caption(
@@ -86,7 +86,8 @@ with tab_sum:
         .reindex(ORDER)
         .rename(columns={"count": "Pelanggan", "mean": "Churn aktual"})
     )
-    check["Churn aktual"] = (check["Churn aktual"] * 100).round(1).astype(str) + "%"
+    check["Pelanggan"] = check["Pelanggan"].map(lambda n: f"{n:,}".replace(",", "."))
+    check["Churn aktual"] = (check["Churn aktual"] * 100).round(1).map(lambda v: f"{v:.1f}%".replace(".", ","))
     st.dataframe(check, width="stretch")
     st.caption(
         "Sekitar 80% pelanggan ini dipakai melatih model, jadi angka di tabel ini lebih bagus "
